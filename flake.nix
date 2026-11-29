@@ -5,7 +5,7 @@
 
   inputs = {
     cachy.url = "github:xddxdd/nix-cachyos-kernel/release";
-    den.url = "github:denful/den/d0d80faa36f735c9390c1f6e0a3a481ae7ae31d0";
+    den.url = "github:denful/den/890c5a3405856570ced052811d064b0a06e4ba61";
     flake-file.url = "github:vic/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -19,7 +19,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland.url = "github:hyprwm/Hyprland/6c6ec3acce5cb4de3c6319122fa9dad689e49f2a";
+    hyprland.url = "github:hyprwm/Hyprland/11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947";
     import-tree.url = "github:denful/import-tree";
     materials.url = "github:chpxu/materials-flake";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";

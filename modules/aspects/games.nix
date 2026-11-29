@@ -45,9 +45,7 @@
         { pkgs, ... }:
         {
           home.packages = [
-            #(gamePkgs.osu-lazer-bin.override {
-            #  releaseStream = "lazer";
-            #})
+            
             pkgs.osu-lazer-bin
           ];
         };

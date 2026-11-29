@@ -28,9 +28,11 @@
           useDHCP = lib.mkDefault true;
           dhcpcd.enable = true;
           # name
-        };
+
+      };
 
         #services.mullvad-vpn.enable = true;
+
       };
   };
 }

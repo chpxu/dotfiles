@@ -36,6 +36,7 @@
       den.aspects.gaming._.minecraft
       den.aspects.gaming._.osu
       den.aspects.browsers._.firefox
+      den.aspects.browsers._.ladybird
       den.aspects.wallpaper
       den.aspects.wallpaper._.awww
       den.aspects.flameshot

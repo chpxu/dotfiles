@@ -2,16 +2,16 @@ _: {
   den.aspects.wallpaper = {
 
     homeManager =
-      { config, ... }:
+      {  ... }:
       {
         home.file = {
           "wallpaper1" = {
-            source = config.lib.file.mkOutOfStoreSymlink (./. + "/john-towner1.jpg");
+            source = ./john-towner1.jpg;
             target = "Pictures/Wallpapers/john-towner1.jpg";
             force = true;
           };
           "wallpaper2" = {
-            source = config.lib.file.mkOutOfStoreSymlink (./. + "/pexels-eberhardgross.jpg");
+            source = ./pexels-eberhardgross.jpg;
             target = "Pictures/Wallpapers/pexels-eberhardgross.jpg";
             force = true;
           };

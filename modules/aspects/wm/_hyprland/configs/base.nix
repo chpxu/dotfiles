@@ -215,11 +215,14 @@
         ];
       };
 
-      swayidleCmd =
+      swayidleCmd = let 
+
+        dpms = state: ''hyprctl dispatch "hl.dsp.dpms({ action = \"${state}\" })"'';
+      in 
         "${lib.getExe pkgs.swayidle} -w "
         + "timeout 120 '${lib.getExe pkgs.swaylock} -f' "
-        + "timeout 300 'hyprctl dispatch dpms off' "
-        + "resume 'hyprctl dispatch dpms on' "
+        + "timeout 300 '${dpms "disable"}' "
+        + "resume '${dpms "enable"}' "
         + "before-sleep 'swaylock -f'";
 
       brightnessDevice = ''brightnessctl -d "$(brightnessctl --list | awk -F"'" '/class .backlight/ && /Device/ && $2 !~ /nvidia/ {print $2; exit}')"'';
@@ -245,6 +248,13 @@
             "Hyprland"
           ];
         }
+        {
+          _args = [
+            "XDG_WALLPAPER_DIR"
+            "~/Pictures/Wallpapers/"
+          ];
+        }
+
       ];
 
       # ---- plain option categories -> merged into one hl.config({...}) ----
@@ -254,7 +264,7 @@
           kb_model = "at-translated-set-2-keyboard";
           kb_options = " grp:alt_shift_toggle";
           repeat_delay = 300;
-          follow_mouse = 2;
+          follow_mouse = 1;
           touchpad.natural_scroll = false;
           sensitivity = 0; # -1.0 - 1.0, 0 means no modification.
         };
@@ -275,7 +285,7 @@
             new_optimizations = true;
             size = 5;
             passes = 1;
-            xray = true;
+            xray = false;
           };
           rounding = 0;
           shadow.enabled = false;
@@ -292,9 +302,10 @@
         };
 
         render = {
-          expand_undersized_textures = false;
+          expand_undersized_textures = true;
           direct_scanout = 0;
           cm_auto_hdr = 1;
+          async_commit = true;
         };
 
         misc = {
@@ -369,7 +380,7 @@
           ${run "${pkgs.wl-clipboard}/bin/wl-paste --type text --watch cliphist store"}
           ${run "${pkgs.wl-clipboard}/bin/wl-paste --type image --watch cliphist store"}
           ${run "hyprctl setcursor Nordzy-cursors 32"}
-          ${run "awww-daemon; sleep 1; awww_rand_bg.sh \"${XDG_WALLPAPER_DIR}\""}
+          ${run "awww query || awww-daemon; sleep 1; awww_rand_bg.sh \"${XDG_WALLPAPER_DIR}\""}
           ${run "waybar_auto_hide --side top --always-hidden"}
         '')
       ];
@@ -398,7 +409,7 @@
         { _args = [ (lua ''{ match = { title = ".*Bitwarden.*" }, float = true, size = "800 680" }'') ]; }
         {
           _args = [
-            (lua ''{ match = { title = ".*org.keepassxc.KeePassXC.*" }, float = true, size = "800 680" }'')
+            (lua ''{ match = { class = ".*keepassxc.*" }, float = true, size = "800 680" }'')
           ];
         }
         { _args = [ (lua ''{ match = { title = ".*Open.*" }, size = "960 680", float = true }'') ]; }

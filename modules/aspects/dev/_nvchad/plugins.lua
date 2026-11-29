@@ -65,6 +65,7 @@ local conformSetup = {
 }
 
 return {
+
 	{
 		"stevearc/conform.nvim",
 		config = function()
@@ -112,6 +113,7 @@ return {
 			ensure_installed = {
 				"tinymist",
 			},
+      path = "skip"
 		},
 	},
 	{
@@ -120,7 +122,7 @@ return {
 		version = "1.*",
 		opts = {
 			debug = false,
-			open_cmd = "firefox-devedition %s -P typst-preview --class typst-preview",
+			open_cmd = "firefox-devedition %s -P default --class typst-preview",
 			dependencies_bin = {
 				tinymist = "@TINYMIST_PATH@",
 				websocat = "@WEBSOCAT_PATH@",

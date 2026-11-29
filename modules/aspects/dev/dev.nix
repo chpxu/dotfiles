@@ -61,6 +61,7 @@
               # Typst/latex
               tinymist
               typstyle
+              ltex-ls-plus
               # Shell and bash
               shellcheck
               shfmt
