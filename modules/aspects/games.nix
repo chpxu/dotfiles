@@ -7,6 +7,7 @@
         "steam-unwrapped"
         "osu-lazer-bin"
         "vintagestory"
+        "epic-games-launcher"
       ])
     ];
     nixos =
@@ -29,6 +30,12 @@
           enable = true;
           enableRenice = true;
         };
+      };
+      homeManager = {
+        pkgs,
+        ...
+      }:{
+        home.packages = with pkgs; [heroic epic-games-launcher ];
       };
     provides.minecraft = {
       homeManager =

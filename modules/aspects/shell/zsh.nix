@@ -31,6 +31,11 @@ _: {
             zstyle ':completion:*' menu select
             autoload -U colors && colors
             [ "$TERM" = "xterm-kitty" ] && alias ssh="kitty +kitten ssh"
+            
+            bindkey '^[[1;5D' backward-word
+            bindkey '^[[1;5C' forward-word
+            autoload -U select-word-style
+            select-word-style bash
           '';
           oh-my-zsh.enable = false;
           prezto = {

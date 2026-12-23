@@ -1,3 +1,16 @@
+[[outputs]]
+connector = "DP-1"
+primary = true
+
+[[outputs]]
+connector = "HDMI-A-1"
+enabled = false
+
+[[outputs]]
+connector = "HDMI-A-2"
+enabled = false
+
+
 [background]
 kind = "doom" # or "none" to disable
 fps = 30
@@ -40,19 +53,6 @@ prompt_padding = 1
 [layout.widgets]
 time_position = "top" # "top", "bottom", "default", "hidden"
 status_position = "bottom" # "top", "bottom", "default", "hidden"
-
-[[outputs]]
-connector = "DP-1"
-primary = true
-
-[[outputs]]
-connector = "HDMI-A-1"
-enabled = false
-
-[[outputs]]
-connector = "HDMI-A-2"
-enabled = false
-
 [power]
 use_setsid = false
 

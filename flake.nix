@@ -27,7 +27,14 @@
     nordic.url = "github:chpxu/nordic";
     nvchad = {
       url = "github:nix-community/nix4nvchad";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nvchad-starter.follows = "nvchad-config";
+      };
+    };
+    nvchad-config = {
+      url = "github:chpxu/nvchad-config";
+      flake = false;
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";

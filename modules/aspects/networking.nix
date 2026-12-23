@@ -12,6 +12,7 @@
         services.openssh.enable = true;
         services.nscd.enableNsncd = true;
         services.pcscd.enable = true;
+        programs.nm-applet.enable = true;
         networking = {
           wireless.enable = true;
           firewall.enable = true;

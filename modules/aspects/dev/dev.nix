@@ -57,10 +57,14 @@
               vue-language-server
               prettier
               # C
+              cmake-lint
+              cmake-format
               clang-tools
               # Typst/latex
               tinymist
               typstyle
+              typst-preview
+              websocat
               ltex-ls-plus
               # Shell and bash
               shellcheck
@@ -69,25 +73,25 @@
               # Python
               basedpyright
               mypy
-              typst-preview
+                            vimPlugins.neogen
             ];
-            chadrcConfig = ''
-              local M = {}
-              M.ui = {
-                theme = "nord",
-               transparency = true,
-              }
-              return M
-            '';
+            #chadrcConfig = ''
+            #  local M = {}
+            #  M.ui = {
+            #    theme = "nord",
+            #   transparency = true,
+            #  }
+            #  return M
+            #'';
             #extraPlugins = builtins.readFile ./_nvchad/plugins.lua;
 
-            extraPlugins =
-              builtins.replaceStrings
+            #extraPlugins =
+            #  builtins.replaceStrings
 
-                [ "@TINYMIST_PATH@" "@WEBSOCAT_PATH@" ]
-                [ "${lib.getExe pkgs.tinymist}" "${lib.getExe pkgs.websocat}" ]
-                (builtins.readFile ./_nvchad/plugins.lua);
-            extraConfig = builtins.readFile ./_nvchad/keybinds.lua;
+            #    [ "@TINYMIST_PATH@" "@WEBSOCAT_PATH@" ]
+            #    [ "${lib.getExe pkgs.tinymist}" "${lib.getExe pkgs.websocat}" ]
+            #    (builtins.readFile ./_nvchad/plugins.lua);
+            #extraConfig = builtins.readFile ./_nvchad/keybinds.lua;
             backup = false;
           };
         };

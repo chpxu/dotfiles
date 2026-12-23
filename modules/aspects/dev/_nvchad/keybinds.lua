@@ -1,3 +1,4 @@
+require "nvchad.mappings"
 vim.lsp.enable({
 	"lua_ls",
 	"clangd",
@@ -25,5 +26,10 @@ vim.lsp.config("ltex_plus", {
     }
   };
 })
-
+vim.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  callback = function()
+    pcall(vim.keymap.del, "n", ";")
+  end,
+})
 vim.lsp.enable("ltex_plus")

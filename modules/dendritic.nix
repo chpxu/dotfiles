@@ -34,8 +34,16 @@
     nvchad = {
       url = "github:nix-community/nix4nvchad";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nvchad-starter.follows = "nvchad-config";
     };
     #textfox.url = "github:adriankarlen/textfox";
     nordic.url = "github:chpxu/nordic";
+    nvchad-config = {
+      url = "github:chpxu/nvchad-config";
+      # Or for a local folder: url = "path:./nvim-config";
+      flake = false;
+    };
+
+
   };
 }
