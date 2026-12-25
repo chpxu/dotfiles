@@ -51,6 +51,7 @@
               # Fortran
               fortls
               fprettify
+              vimPlugins.nvim-treesitter-parsers.fortran
               # Web
 
               typescript-language-server
@@ -71,9 +72,10 @@
               shfmt
               bash-language-server
               # Python
+              python3
               basedpyright
               mypy
-                            vimPlugins.neogen
+              vimPlugins.neogen
             ];
             #chadrcConfig = ''
             #  local M = {}

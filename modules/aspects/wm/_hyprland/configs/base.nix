@@ -215,10 +215,11 @@
         ];
       };
 
-      swayidleCmd = let 
+      swayidleCmd =
+        let
 
-        dpms = state: ''hyprctl dispatch "hl.dsp.dpms({ action = \"${state}\" })"'';
-      in 
+          dpms = state: ''hyprctl dispatch "hl.dsp.dpms({ action = \"${state}\" })"'';
+        in
         "${lib.getExe pkgs.swayidle} -w "
         + "timeout 120 '${lib.getExe pkgs.swaylock} -f' "
         + "timeout 300 '${dpms "disable"}' "
@@ -414,6 +415,13 @@
         }
         { _args = [ (lua ''{ match = { title = ".*Open.*" }, size = "960 680", float = true }'') ]; }
         { _args = [ (lua ''{ match = { title = ".*open.*" }, size = "960 680", float = true }'') ]; }
+        # Confine cursor in games because sometimes the cursor drifts out
+        {
+          _args = [
+            (lua ''{ match = { class = "^steam_app_.*$" }, confine_pointer = true }'')
+            (lua ''{ match = { content = "game", fullscreen = true }, confine_pointer = true }'')
+          ];
+        }
       ];
 
       # ---- permissions (was `permission = "REGEX, TYPE, ACTION"`) ----
