@@ -43,7 +43,7 @@
       # Or for a local folder: url = "path:./nvim-config";
       flake = false;
     };
-
+    conquest-lsp.url = "github:chpxu/conquest-lsp";
 
   };
 }

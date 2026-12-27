@@ -58,8 +58,9 @@
               vue-language-server
               prettier
               # C
-              cmake-lint
-              cmake-format
+              #cmake-lint
+              #cmake-format
+              cmakelang
               clang-tools
               # Typst/latex
               tinymist
@@ -76,6 +77,7 @@
               basedpyright
               mypy
               vimPlugins.neogen
+              inputs.conquest-lsp.packages.${pkgs.stdenv.hostPlatform.system}.conquest-lsp
             ];
             #chadrcConfig = ''
             #  local M = {}

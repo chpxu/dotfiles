@@ -30,12 +30,21 @@
           enable = true;
           enableRenice = true;
         };
+        programs.gamescope = {
+          enable = true;
+          args = [ "--force-grab-cursor" ];
+        };
       };
-      homeManager = {
+    homeManager =
+      {
         pkgs,
         ...
-      }:{
-        home.packages = with pkgs; [heroic epic-games-launcher ];
+      }:
+      {
+        home.packages = with pkgs; [
+          heroic
+          epic-games-launcher
+        ];
       };
     provides.minecraft = {
       homeManager =
@@ -52,7 +61,7 @@
         { pkgs, ... }:
         {
           home.packages = [
-            
+
             pkgs.osu-lazer-bin
           ];
         };

@@ -5,6 +5,7 @@
 
   inputs = {
     cachy.url = "github:xddxdd/nix-cachyos-kernel/release";
+    conquest-lsp.url = "github:chpxu/conquest-lsp";
     den.url = "github:denful/den/890c5a3405856570ced052811d064b0a06e4ba61";
     flake-file.url = "github:vic/flake-file";
     flake-parts = {
